@@ -262,7 +262,8 @@ NOTE_STRINGS = (r"In Panel C, strings are lowercased, whitespace is standardized
 
 
 def dup_sentence() -> str:
-    return (" Papers stored under two filenames that differ only in DOI punctuation are counted once." if DEDUPE else
+    """Note sentence on duplicate papers: only the original-sample tables, which count both copies, need one."""
+    return ("" if DEDUPE else
             " Nineteen papers are stored under two filenames that differ only in DOI punctuation and are counted "
             "under each.")
 
@@ -321,8 +322,8 @@ def write_tex_gpt(group: str, s: dict) -> None:
           + rf"Panel B reports overlap among the {s['union']} papers labeled positive by at least one {noun}. "
           rf"Panels C and D report agreement among the {s['all']} papers labeled positive by all {word}, with "
           r"percentages of that sample in parentheses. " + NOTE_STRINGS
-          + r"The last row of each panel requires agreement on both rainfall instruments and endogenous variables, "
-          r"not their within-paper pairings." + dup_sentence(),
+          + r"The last row of each panel requires agreement on both rainfall instruments and endogenous variables."
+          + dup_sentence(),
           r"		\end{tablenotes}", r"	\end{threeparttable}", r"\end{table}"]
     _save(group, L)
 
