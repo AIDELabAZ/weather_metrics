@@ -171,8 +171,24 @@
 **# 4 - run analysis .do files
 **********************************************************************
 
-*	do			"$code/analysis/viz_code/metric_sum.do"
-*	do			"$code/analysis/viz_code/metric_pval.do"
-*	do			"$code/analysis/viz_code/metric_coeff.do"
+	do			"$code/analysis/viz_code/metric_sum.do"
+	do			"$code/analysis/reg_code/metric_boot.do"
+	do			"$code/analysis/viz_code/metric_coeff_vis.do"
+	do			"$code/analysis/viz_code/metric_comp_vis.do"
+
+* build the selection-frontier and spatial estimates
+	do			"$code/analysis/reg_code/metric_keys.do"
+	do			"$code/analysis/reg_code/metric_front.do"
+	do			"$code/analysis/reg_code/metric_geo.do"
+	do			"$code/analysis/reg_code/metric_space.do"
+
+* generate frontier, spatial and manuscript appendix exhibits
+	do			"$code/analysis/viz_code/metric_front_vis.do"
+	do			"$code/analysis/viz_code/metric_space_vis.do"
+	do			"$code/analysis/viz_code/metric_app_fit.do"
+	python script "$code/analysis/viz_code/metric_app_fit.py", args("$data")
+
+* additional native Stata exhibits require the archived front_payoff_values.csv
+	do			"$code/analysis/viz_code/metric_app_vis.do"
 
 /* END */

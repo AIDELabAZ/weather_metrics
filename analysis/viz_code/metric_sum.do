@@ -571,7 +571,7 @@
 				(line sd_season_ year if sat == 5, `p5') ///
 				(line sd_season_ year if sat == 6, `p6'), ///
 				`frame' `years' `key' ///
-				ytitle("SD of daily rainfall (mm)", size(3) color("38 43 47")) ///
+				ytitle("Standard deviation of daily rainfall (mm)", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
 				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
@@ -596,7 +596,7 @@
 				(line skew_season_ year if sat == 5, `p5') ///
 				(line skew_season_ year if sat == 6, `p6'), ///
 				`frame' `years' `key' ///
-				ytitle("Skewness of daily rainfall", size(3) color("38 43 47")) ///
+				ytitle("Skewness of daily rainfall (unitless)", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
 				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
@@ -671,7 +671,7 @@
 				(line z_total_season_ year if sat == 5, `p5') ///
 				(line z_total_season_ year if sat == 6, `p6'), ///
 				`frame' `years' `key' ///
-				ytitle("Standardized deviation in seasonal rainfall", size(3) color("38 43 47")) ///
+				ytitle("Seasonal rainfall anomaly (standard deviations)", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
 				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
