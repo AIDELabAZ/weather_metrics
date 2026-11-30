@@ -1,8 +1,8 @@
 * project: wb weather - metric
 * created on: jan 2024
 * created by: cda
-* edited on: 30 Oct 2026
-* edited by: codex
+* edited on: 30 Nov 2026
+* edited by: jdm
 * stata v.19.5
 
 * does
@@ -41,7 +41,10 @@
 		global		code	"C:/Users/jdmichler/git/AIDELabAZ/weather_metrics"
 		global		base	"C:/Users/jdmichler/OneDrive - University of Arizona/weather_and_agriculture"
 	}
-
+	if `"`c(username)'"' == "jdmic" {
+		global		code	"C:/Users/jdmic/git/weather_metrics"
+		global		base	"C:/Users/jdmic/OneDrive - University of Arizona/weather_and_agriculture"
+	}
 	else if `"`c(username)'"' == "aljos" {
         global 		code  	"C:/Users/aljos/git/weather_metrics"
 		global 		base	"C:/Users/aljos/OneDrive - University of Arizona/weather_and_agriculture"
