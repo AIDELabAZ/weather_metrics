@@ -428,7 +428,7 @@ def write_arm_folders(pairs, sugg, arms, sankeys=True) -> None:
                 return m, pd.DataFrame({"side": side_name, "entry": list(m), "label": list(m.values())})
 
             sic.fixed_label_classifier.classify = lookup
-            # co.run_sankeys removes each EPS just before rewriting it (OneDrive "dataless" placeholder issue).
+            # co.run_sankeys removes each PDF just before rewriting it (OneDrive "dataless" placeholder issue).
             co.OUT_DIR, co.BACKBONE, co.GATE = out, f"qwen3-32b-{arm}", "none"
             co.run_sankeys()
 

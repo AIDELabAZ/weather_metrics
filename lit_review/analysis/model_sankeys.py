@@ -12,7 +12,7 @@ Same drawing as writing/thesis/sankey_final: one link per within-paper
 rainfall-IV x endogenous pair with both ends in a shown category, labels outside.
 
 Writes to <OneDrive>/weather_iv_lit/writing/figures/:
-  sankey_<model>.png / .eps / .csv   (CSV: one row per drawn link)
+  sankey_<model>.png / .pdf / .csv   (CSV: one row per drawn link)
   sankey_model_summary.csv            papers and links per model
 
 Run model_agreement_tables.py first (it classifies any entries 32B Solo hasn't seen).
@@ -65,9 +65,9 @@ def main():
         df = frames[key].loc[common].reset_index()
         df["Instrumental Variable Rainfall"] = (df["Instrumental Variable Rainfall"].str.strip() == "1").astype(int)
         stem = os.path.join(OUT, f"sankey_{FILE_STEM[key]}")
-        sic.OUTPUT_PNG_ENDOG, sic.OUTPUT_EPS_ENDOG = stem + ".png", stem + ".eps"
-        if os.path.exists(sic.OUTPUT_EPS_ENDOG):  # OneDrive "dataless" placeholder issue on overwrite
-            os.remove(sic.OUTPUT_EPS_ENDOG)
+        sic.OUTPUT_PNG_ENDOG, sic.OUTPUT_PDF_ENDOG = stem + ".png", stem + ".pdf"
+        if os.path.exists(sic.OUTPUT_PDF_ENDOG):  # OneDrive "dataless" placeholder issue on overwrite
+            os.remove(sic.OUTPUT_PDF_ENDOG)
         print(f"\n===== {label} =====", flush=True)
         with tempfile.TemporaryDirectory() as tmp:
             sic.MERGED_CSV = os.path.join(tmp, "input.csv")

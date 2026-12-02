@@ -72,7 +72,7 @@ def variants(prefix):
     fractions in render() are shared by both; canvas dimensions and output
     path differ, and `wide` also transposes panel a's mosaic grid (approaches
     as rows instead of columns) and swaps panel d to the wide KDE source image.
-    Each PNG is saved alongside a same-named .eps (vector, no dpi needed)."""
+    Each PNG is saved alongside a same-named .pdf (vector, no dpi needed)."""
     return [
         ((15, 17.75), os.path.join(FIGURES_DIR, f"{prefix}_model_comparison_4panel.png"), False),
         ((19, 13.5), os.path.join(FIGURES_DIR, f"{prefix}_model_comparison_4panel_wide.png"), True),
@@ -229,9 +229,9 @@ def render(figsize, out_png, dfs, approaches, colors, kde_png, wide=False):
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     fig.savefig(out_png, dpi=200)
     print(f"saved {out_png}")
-    out_eps = os.path.splitext(out_png)[0] + ".eps"
-    fig.savefig(out_eps)
-    print(f"saved {out_eps}")
+    out_pdf = os.path.splitext(out_png)[0] + ".pdf"
+    fig.savefig(out_pdf)
+    print(f"saved {out_pdf}")
     plt.close(fig)
 
 

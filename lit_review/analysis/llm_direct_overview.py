@@ -136,7 +136,7 @@ def run_sankeys() -> None:
         return m, audit
 
     sic.fixed_label_classifier.classify = lookup
-    # co.run_sankeys removes each EPS just before rewriting it (OneDrive "dataless" placeholder issue).
+    # co.run_sankeys removes each PDF just before rewriting it (OneDrive "dataless" placeholder issue).
     co.OUT_DIR, co.BACKBONE, co.GATE = OUT_DIR, "qwen3-32b-direct", "none"
     co.run_sankeys()
 

@@ -55,7 +55,7 @@ MERGED_CSV             = "/Users/kieran/Library/CloudStorage/OneDrive-University
 OUTPUT_HTML_ENDOG      = "/Users/kieran/Library/CloudStorage/OneDrive-UniversityofArizona/weather_iv_lit/output/gpt/rag/sankey_rag_gpt_rainfall_endog.html"
 OUTPUT_PNG_ENDOG       = "/Users/kieran/Library/CloudStorage/OneDrive-UniversityofArizona/weather_iv_lit/output/gpt/rag/sankey_rag_gpt_rainfall_endog.png"
 OUTPUT_PNG_WIDE_ENDOG  = "/Users/kieran/Library/CloudStorage/OneDrive-UniversityofArizona/weather_iv_lit/output/gpt/rag/sankey_rag_gpt_rainfall_endog_wide.png"
-OUTPUT_EPS_ENDOG       = "/Users/kieran/Library/CloudStorage/OneDrive-UniversityofArizona/weather_iv_lit/output/gpt/rag/sankey_rag_gpt_rainfall_endog.eps"
+OUTPUT_PDF_ENDOG       = "/Users/kieran/Library/CloudStorage/OneDrive-UniversityofArizona/weather_iv_lit/output/gpt/rag/sankey_rag_gpt_rainfall_endog.pdf"
 CLUSTER_SUMMARY_ENDOG  = "/Users/kieran/Library/CloudStorage/OneDrive-UniversityofArizona/weather_iv_lit/output/gpt/rag/cluster_rag_gpt_summary_endog.csv"
 # Every raw ";"-split fragment clean_entry() discarded, for manual review —
 # see the docstring on expand_column().
@@ -804,7 +804,7 @@ WIDE_FONT_TO_ROW_RATIO  = 0.5
 # there's no trace attribute to override it. So for the wide export, which has
 # room to spare, we render to SVG, flip every node-label's anchor/offset so it
 # points outward into (widened) margins instead, then rasterize that
-# ourselves with cairosvg. This leaves the "current" PNG/EPS exports untouched.
+# ourselves with cairosvg. This leaves the "current" PNG/PDF exports untouched.
 _NODE_LABEL_RE = re.compile(
     r'<text class="node-label"([^>]*?)text-anchor="(start|end)"([^>]*?)'
     r'transform="translate\((-?[\d.]+),(-?[\d.]+)\)"'
@@ -951,7 +951,7 @@ def write_bytes_retry(path: str, data: bytes, attempts: int = 5) -> None:
             time.sleep(3)
 
 
-# True → the regular (portrait) PNG/EPS also get node labels outside the
+# True → the regular (portrait) PNG/PDF also get node labels outside the
 # diagram (left of the left nodes, right of the right nodes) instead of
 # Plotly's default inside placement over the flows. The canvas is widened by
 # the label margins so the flow area keeps OUTSIDE_LABELS_CHORD_WIDTH px.
@@ -1553,16 +1553,16 @@ def main():
     if OUTSIDE_LABELS:
         svg = outside_label_svg(go.Figure(fig_endog), len(left_nodes_endog))
         for path, render in ((OUTPUT_PNG_ENDOG, lambda b: cairosvg.svg2png(bytestring=b, scale=2)),
-                             (OUTPUT_EPS_ENDOG, lambda b: cairosvg.svg2eps(bytestring=b))):
+                             (OUTPUT_PDF_ENDOG, lambda b: cairosvg.svg2pdf(bytestring=b))):
             write_bytes_retry(path, render(svg.encode("utf-8")))
             print(f"Sankey → {path}  (labels outside)")
     else:
-        # Kaleido v1 dropped EPS export, so render SVG (cropped to content) and convert with cairosvg.
+        # Render to SVG (cropped to content), then convert to PNG and PDF with cairosvg.
         svg = crop_svg_to_content(fig_endog.to_image(format="svg").decode("utf-8")).encode("utf-8")
         write_bytes_retry(OUTPUT_PNG_ENDOG, cairosvg.svg2png(bytestring=svg, scale=2))
         print(f"Sankey → {OUTPUT_PNG_ENDOG}")
-        write_bytes_retry(OUTPUT_EPS_ENDOG, cairosvg.svg2eps(bytestring=svg))
-        print(f"Sankey → {OUTPUT_EPS_ENDOG}")
+        write_bytes_retry(OUTPUT_PDF_ENDOG, cairosvg.svg2pdf(bytestring=svg))
+        print(f"Sankey → {OUTPUT_PDF_ENDOG}")
 
     # Re-render the same figure at landscape dimensions for the wide PNG —
     # done last since it mutates fig_endog's layout in place. Node labels are

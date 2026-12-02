@@ -53,7 +53,7 @@ def set_paths(key, subdir):
     sic.OUTPUT_HTML_ENDOG = os.path.join(out_dir, f"sankey_{stem}_rainfall_endog.html")
     sic.OUTPUT_PNG_ENDOG = os.path.join(out_dir, f"sankey_{stem}_rainfall_endog.png")
     sic.OUTPUT_PNG_WIDE_ENDOG = os.path.join(out_dir, f"sankey_{stem}_rainfall_endog_wide.png")
-    sic.OUTPUT_EPS_ENDOG = os.path.join(out_dir, f"sankey_{stem}_rainfall_endog.eps")
+    sic.OUTPUT_PDF_ENDOG = os.path.join(out_dir, f"sankey_{stem}_rainfall_endog.pdf")
     sic.CLUSTER_SUMMARY_ENDOG = os.path.join(out_dir, f"cluster_{stem}_summary_endog.csv")
     sic.REJECTED_ENTRIES_CSV = os.path.join(out_dir, f"rejected_entries_{stem}.csv")
     sic.RELATIONSHIPS_RAW_ENDOG_CSV = os.path.join(out_dir, f"relationships_raw_endog_{stem}.csv")

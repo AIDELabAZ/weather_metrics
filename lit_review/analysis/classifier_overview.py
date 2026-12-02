@@ -7,7 +7,7 @@ Writes to <OneDrive>/weather_iv_lit/analysis/classifier/<OUT_NAME>/:
   README.md
   entries_rainfall.csv     one row per unique entry (rainfall side)
   entries_endogenous.csv   one row per unique entry (endogenous side)
-  sankeys/sankey_full_<run>.png (+ _wide.png); details/ has html, eps and
+  sankeys/sankey_full_<run>.png (+ _wide.png); details/ has html, pdf and
           the pipeline's own audit / cluster / residual-share CSVs
 
 Entry columns, in order: entry, category, n_occurrences, runs, embed_sim,
@@ -170,16 +170,16 @@ def run_sankeys() -> None:
         sic.OUTPUT_PNG_ENDOG = os.path.join(folder, f"sankey_{stem}.png")
         sic.OUTPUT_PNG_WIDE_ENDOG = os.path.join(folder, f"sankey_{stem}_wide.png")
         sic.OUTPUT_HTML_ENDOG = os.path.join(details, f"sankey_{stem}.html")
-        sic.OUTPUT_EPS_ENDOG = os.path.join(details, f"sankey_{stem}.eps")
+        sic.OUTPUT_PDF_ENDOG = os.path.join(details, f"sankey_{stem}.pdf")
         sic.CLUSTER_SUMMARY_ENDOG = os.path.join(details, f"cluster_summary_endog_{stem}.csv")
         sic.REJECTED_ENTRIES_CSV = os.path.join(details, f"rejected_entries_{stem}.csv")
         sic.RELATIONSHIPS_RAW_ENDOG_CSV = os.path.join(details, f"relationships_raw_endog_{stem}.csv")
         sic.RELATIONSHIPS_CATEGORIZED_ENDOG_CSV = os.path.join(details, f"relationships_categorized_endog_{stem}.csv")
         sic.CLASSIFIER_AUDIT_CSV = os.path.join(details, f"classifier_audit_{stem}.csv")
-        # OneDrive turns an EPS that is being overwritten into a 0-byte "dataless" placeholder, so remove
+        # OneDrive turns a PDF that is being overwritten into a 0-byte "dataless" placeholder, so remove
         # just this one first (not the whole folder: instance and relationship versions share it).
-        if os.path.exists(sic.OUTPUT_EPS_ENDOG):
-            os.remove(sic.OUTPUT_EPS_ENDOG)
+        if os.path.exists(sic.OUTPUT_PDF_ENDOG):
+            os.remove(sic.OUTPUT_PDF_ENDOG)
         print(f"\n===== Sankey {BACKBONE} / {GATE} / {stem} =====", flush=True)
         sic.main()
 

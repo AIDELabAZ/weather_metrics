@@ -1,7 +1,7 @@
 # Running the Sankey classifier on UA HPC (Puma)
 
 Only the GPU step (embedding + reranking, `fixed_label_classifier.classify`) runs on HPC.
-Data cleaning, plotting and EPS export stay on the Mac. The classifier caches each
+Data cleaning, plotting and PDF export stay on the Mac. The classifier caches each
 entry under a key built from the backbone, taxonomy and prompts. Once the HPC results
 are merged into the local cache, the Sankey scripts read them from the cache and never
 load the 8B models.

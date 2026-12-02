@@ -483,11 +483,11 @@ def make_family_figure(family_key, cfg):
     out_dir = os.path.join(OUTPUT_DIR, family_key)
     os.makedirs(out_dir, exist_ok=True)
     png_path = os.path.join(out_dir, f"{family_key}_model_comparison.png")
-    eps_path = os.path.join(out_dir, f"{family_key}_model_comparison.eps")
+    pdf_path = os.path.join(out_dir, f"{family_key}_model_comparison.pdf")
     fig.savefig(png_path, dpi=200)
-    fig.savefig(eps_path)
+    fig.savefig(pdf_path)
     plt.close(fig)
-    return png_path, eps_path
+    return png_path, pdf_path
 
 
 # ─── Main ────────────────────────────────────────────────────────────────────
@@ -497,6 +497,6 @@ if __name__ == "__main__":
         print(f"Building composite for {cfg['display']} ...")
         result = make_family_figure(family_key, cfg)
         if result:
-            png_path, eps_path = result
+            png_path, pdf_path = result
             print(f"  saved {png_path}")
-            print(f"  saved {eps_path}")
+            print(f"  saved {pdf_path}")

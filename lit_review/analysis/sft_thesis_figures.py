@@ -1,7 +1,7 @@
 """
 Thesis figures for the GPT-4.1 SFT iteration only.
 
-  sankey   sankey_final.{png,eps,csv}: rainfall IV -> endogenous-variable
+  sankey   sankey_final.{png,pdf,csv}: rainfall IV -> endogenous-variable
            Sankey on the FULL SFT output (output/gpt/sft/full_sft_gpt_output.csv,
            3,755 papers) stacked with ALL human-labelled papers
            (training/training_new_labels/training_all_new.xlsx, 439 papers).
@@ -68,7 +68,7 @@ def build_sankey_input(path: str) -> pd.DataFrame:
 
 
 def run_sankey() -> None:
-    """sankey_final.{png,eps,csv}: every within-paper rainfall-IV x endogenous
+    """sankey_final.{png,pdf,csv}: every within-paper rainfall-IV x endogenous
     pair with both ends coded is one link (sic.COUNT_RELATIONSHIPS), labels
     outside the diagram. The CSV has one row per drawn link."""
     import tempfile
@@ -81,7 +81,7 @@ def run_sankey() -> None:
     sic.ONE_TO_ONE_ONLY = sic.PAIR_BY_POSITION = False
     sic.OUTSIDE_LABELS = True
     sic.OUTPUT_PNG_ENDOG = os.path.join(OUT, "sankey_final.png")
-    sic.OUTPUT_EPS_ENDOG = os.path.join(OUT, "sankey_final.eps")
+    sic.OUTPUT_PDF_ENDOG = os.path.join(OUT, "sankey_final.pdf")
     # Everything else the pipeline can write is switched off.
     sic.OUTPUT_PNG_WIDE_ENDOG = sic.OUTPUT_HTML_ENDOG = sic.CLUSTER_SUMMARY_ENDOG = None
     sic.REJECTED_ENTRIES_CSV = sic.CLASSIFIER_AUDIT_CSV = None

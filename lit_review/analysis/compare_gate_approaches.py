@@ -325,7 +325,7 @@ def run_sankeys() -> None:
                 sic.OUTPUT_PNG_ENDOG = os.path.join(folder, f"sankey_{stem}.png")
                 sic.OUTPUT_PNG_WIDE_ENDOG = os.path.join(folder, f"sankey_{stem}_wide.png")
                 sic.OUTPUT_HTML_ENDOG = os.path.join(details, f"sankey_{stem}.html")
-                sic.OUTPUT_EPS_ENDOG = os.path.join(details, f"sankey_{stem}.eps")
+                sic.OUTPUT_PDF_ENDOG = os.path.join(details, f"sankey_{stem}.pdf")
                 sic.CLUSTER_SUMMARY_ENDOG = os.path.join(details, f"cluster_summary_endog_{stem}.csv")
                 sic.REJECTED_ENTRIES_CSV = os.path.join(details, f"rejected_entries_{stem}.csv")
                 sic.RELATIONSHIPS_RAW_ENDOG_CSV = os.path.join(details, f"relationships_raw_endog_{stem}.csv")
