@@ -548,7 +548,7 @@
 				`frame' `years' `key' ///
 				ytitle("Median daily rainfall (mm)", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///
@@ -573,7 +573,7 @@
 				`frame' `years' `key' ///
 				ytitle("Standard deviation of daily rainfall (mm)", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///
@@ -598,7 +598,7 @@
 				`frame' `years' `key' ///
 				ytitle("Skewness of daily rainfall", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///
@@ -623,7 +623,7 @@
 				`frame' `years' `key' ///
 				ytitle("Seasonal rainfall (mm)", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///
@@ -648,7 +648,7 @@
 				`frame' `years' `key' ///
 				ytitle("Deviation in seasonal rainfall (mm)", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///
@@ -673,7 +673,7 @@
 				`frame' `years' `key' ///
 				ytitle("Seasonal rainfall anomaly (standard deviations)", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///
@@ -698,7 +698,7 @@
 				`frame' `years' `key' ///
 				ytitle("Rainy days", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///
@@ -723,7 +723,7 @@
 				`frame' `years' `key' ///
 				ytitle("Deviation in rainy days", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///
@@ -748,7 +748,7 @@
 				`frame' `years' `key' ///
 				ytitle("Dry days", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///
@@ -773,7 +773,7 @@
 				`frame' `years' `key' ///
 				ytitle("Deviation in dry days", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///
@@ -823,7 +823,7 @@
 				`frame' `years' `key' ///
 				ytitle("Deviation in share of rainy days", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///
@@ -848,7 +848,7 @@
 				`frame' `years' `key' ///
 				ytitle("Longest mid-window dry spell (days)", size(3) color("38 43 47")) ///
 				ylabel(, `grid' `ticks' angle(horizontal)) ///
-				subtitle(, size(3.8) color("38 43 47") nobox fcolor(white)) ///
+				subtitle(, size(2.8) color("38 43 47") nobox fcolor(white)) ///
 				by(country, cols(3) yrescale iyaxes iylabel iscale(1) ///
 				legend(pos(6)) note("") imargin(small) ///
 				graphregion(color(white) margin(small))) ///

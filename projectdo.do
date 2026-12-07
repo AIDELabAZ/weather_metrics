@@ -172,7 +172,7 @@
 **********************************************************************
 
 	do			"$code/analysis/viz_code/metric_sum.do"
-	do			"$code/analysis/reg_code/metric_boot.do"
+/*	do			"$code/analysis/reg_code/metric_boot.do"
 	do			"$code/analysis/viz_code/metric_coeff_vis.do"
 	do			"$code/analysis/viz_code/metric_comp_vis.do"
 
